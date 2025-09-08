@@ -1,8 +1,8 @@
 import peopleData from '@/data/people.json';
-import { Image } from 'expo-image';
+
 import { router } from 'expo-router';
 import React, { useEffect, useState } from 'react';
-import { FlatList, StatusBar, Text, TouchableOpacity, View } from 'react-native';
+import { FlatList, Image, StatusBar, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 interface Person {
@@ -35,13 +35,11 @@ export default function HomeScreen() {
       onPress={() => handlePersonPress(item)}
       activeOpacity={0.7}
     >
-      <View className="relative">
+      <View className="relative pr-4">
         <Image
-          source={{ uri: item.imageUrl }}
+          source={{uri: item.imageUrl}}
           className="w-16 h-16 rounded-full"
-          contentFit="cover"
         />
-        <View className="absolute -bottom-1 -right-1 w-5 h-5 bg-green-500 rounded-full border-2 border-white dark:border-gray-800" />
       </View>
       
       <View className="flex-1">
@@ -61,7 +59,7 @@ export default function HomeScreen() {
 
   return (
     <SafeAreaView className="flex-1 bg-gray-50 dark:bg-gray-900">
-      <StatusBar barStyle="auto" />
+      <StatusBar barStyle="dark-content" />
       
       {/* Header */}
       <View className="px-6 py-4 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
@@ -69,7 +67,6 @@ export default function HomeScreen() {
           <Image
             source={require('@/assets/images/icon.png')}
             className="w-12 h-12 mr-3"
-            contentFit="contain"
           />
           <Text className="text-2xl font-bold text-gray-900 dark:text-white">
             Óculos

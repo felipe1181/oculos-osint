@@ -11,13 +11,16 @@ interface ServerConfig {
 }
 
 export default function ConfiguracoesScreen() {
-  const [baseUrl, setBaseUrl] = useState('');
+  const [baseUrl, setBaseUrl] = useState('https://oculos-osint.onrender.com');
   const [isLoading, setIsLoading] = useState(false);
   const [isConnected, setIsConnected] = useState(false);
   const [lastChecked, setLastChecked] = useState<Date | null>(null);
 
   useEffect(() => {
     loadConfig();
+    if(isConnected === false && isLoading === false){
+      testConnection();
+    }
   }, []);
 
   const loadConfig = async () => {
@@ -55,7 +58,7 @@ export default function ConfiguracoesScreen() {
     try {
       // Garantir que a URL termina com /
       const cleanUrl = baseUrl.trim().replace(/\/$/, '');
-      
+   
       // Testar endpoint de health
       const response = await fetch(`${cleanUrl}/health`, {
         method: 'GET',
@@ -64,10 +67,10 @@ export default function ConfiguracoesScreen() {
         },
         // Timeout de 10 segundos
       });
-
+      console.log({response});
       if (response.ok) {
         const healthData = await response.json();
-        
+     
         if (healthData.api_keys_configured && healthData.serpapi && healthData.openai) {
           setIsConnected(true);
           const now = new Date();
@@ -103,6 +106,7 @@ export default function ConfiguracoesScreen() {
         throw new Error(`HTTP ${response.status}: ${response.statusText}`);
       }
     } catch (error) {
+      console.log({error});
       setIsConnected(false);
       
       let errorMessage = 'Não foi possível conectar ao servidor.';
